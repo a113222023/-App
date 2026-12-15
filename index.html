@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一步 健身新手</title>
+<meta name="claude:search" content="肌不可失運動科技的「第一步」，給健身新手的網頁 App 原型，手機與電腦都能用：首次使用有引導式教學，問卷可重新填寫，填完問卷就產生 4 週全身訓練菜單，每次訓練有動作圖解、步驟與常見錯誤，可打卡、記錄感受。另有第一次進健身房指南、蛋白質計算器與 AI 教練問答。珊瑚紅與深紫配色，底部分頁導覽，類似入門版的健身教練 App。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#140a22);--card:light-dark(#fff3ee,#22133a);--line:light-dark(#f1d9cf,#38254f);--ink:light-dark(#24123a,#f6eefc);--mute:light-dark(#6d5a7d,#b9a6cb);--co:#ff5a36;--co2:light-dark(#e8431f,#ff7a5c);--pl:#24123a;--li:#d4f53c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{line-height:1.15;margin:0}button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+input{font-size:16px;min-height:44px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);width:100%}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.btn{background:var(--co);color:#fff;font-weight:700;border-radius:14px;padding:10px 18px}.btn:disabled{opacity:.4;cursor:default}
+.ghost{border:2px solid var(--line);border-radius:14px;padding:8px 14px;font-weight:500}
+.chip{border:2px solid var(--line);border-radius:999px;padding:6px 14px;min-height:40px;font-size:15px}.chip[aria-pressed=true]{background:var(--pl);color:#fff;border-color:var(--pl)}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--li);color:var(--pl);border-color:var(--li)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--li);color:var(--pl);border-color:var(--li)}}
+.small{font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--co);color:#fff;position:sticky;top:0;z-index:6;box-shadow:0 2px 0 rgba(36,18,58,.15)}
+header .mark{width:42px;height:42px;flex:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.15))}
+.brand b{font-size:23px;letter-spacing:.04em}
+.ptitle .mark{width:30px;height:30px;vertical-align:-4px;margin-right:8px}
+header .wrap{display:flex;align-items:center;gap:10px;padding-block:14px}
+header b{font-size:22px;font-weight:900}header span{font-size:14px;opacity:.9;margin-left:auto}
+header small{font-size:12px;opacity:.85;display:block;font-weight:500;line-height:1.2}
+.help{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-weight:900;font-size:20px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--pl);display:grid;place-items:center}
+</style>
+<header><div class="wrap"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#24123a"/><path d="M8 31h8v-7h8v-7h8" fill="none" stroke="#d4f53c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="9.5" r="4" fill="#ff5a36"/></svg><div class="brand"><b>肌不可失</b><small>第一步・健身新手 App</small></div><span id="hdr"></span><button class="help" id="tour-btn" aria-label="使用教學" title="使用教學">?</button></div></header>
+
+<style>
+.hero{background:var(--co);color:#fff;padding:6px 0 26px}
+.hero h1{font-size:clamp(30px,8vw,44px);font-weight:900}
+.hero p{margin:8px 0 0;opacity:.95}
+.bar{height:10px;background:rgba(255,255,255,.3);border-radius:9px;margin-top:16px;overflow:hidden}.bar i{display:block;height:100%;background:var(--li);border-radius:9px}
+.list{list-style:none;margin:0;padding:0}
+.ex{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.pic{width:64px;height:48px;border-radius:12px;background:var(--card);color:var(--co2);display:grid;place-items:center}.pic svg{width:56px;height:42px}
+.ex h3{font-size:17px;font-weight:700}.ex button.name{all:unset;cursor:pointer;display:block}.ex button.name:focus-visible{outline:3px solid var(--co)}
+.rx{font-size:14px;color:var(--mute)}.hint{font-size:13px;color:var(--co2);font-weight:500}
+.chk{width:46px;height:46px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:20px}
+.chk[aria-pressed=true]{background:var(--li);border-color:var(--li);color:var(--pl)}
+.feel{grid-column:2/4;display:flex;gap:6px;flex-wrap:wrap}.feel .chip{font-size:14px;min-height:36px;padding:4px 12px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:16px 0}
+.card h2{font-size:19px;font-weight:900;margin-bottom:6px}
+.done{text-align:center;padding:24px 16px}.done h2{font-size:28px}
+</style>
+<main id="v-today" class="view">
+  <section class="hero" id="t-hero"><div class="wrap">
+    <p id="t-kicker" style="margin:0;font-weight:500"></p>
+    <h1 id="t-title"></h1>
+    <p id="t-sub"></p>
+    <div class="bar"><i id="t-bar" style="width:0"></i></div>
+    <p class="small" id="t-prog" style="color:#fff;opacity:.9;margin-top:6px"></p>
+  </div></section>
+  <div class="wrap tgrid"><div>
+    <div class="card" id="t-first" hidden><h2>第一次去健身房？</h2><p style="margin:0 0 10px">先花 2 分鐘看完 5 個步驟，進門就不會慌。</p><button class="btn" data-guide>看健身房指南</button></div>
+    <ul class="list" id="t-list"></ul>
+    <p class="small" id="t-note">做完一個動作就按右邊的圓圈，再選一下感受，下次會幫你調整。</p>
+    <button class="btn" id="t-finish" style="width:100%;margin-top:8px" disabled>完成今天的訓練</button>
+    </div><aside><div class="card" id="t-tip"></div>
+    <div class="card"><h2>想換一份菜單？</h2><p style="margin:0 0 10px">目標、天數或地點改變了，可以重新填寫問卷，馬上產生新的計畫。</p><button class="ghost" data-retake>重新填寫問卷</button></div></aside>
+  </div>
+</main>
+
+<style>
+.wk{margin:18px 0}.wk h2{font-size:20px;font-weight:900;margin-bottom:8px}
+.sess{display:flex;gap:8px;flex-wrap:wrap}
+.sb{border:2px solid var(--line);border-radius:14px;padding:8px 14px;text-align:left;min-width:120px}
+.sb.ok{background:var(--li);color:var(--pl);border-color:var(--li)}.sb.nx{border-color:var(--co);box-shadow:0 0 0 2px var(--co) inset}
+.sb b{display:block}.sb small{font-size:13px}
+.ptitle{padding:20px 0 4px}.ptitle h1{font-size:32px;font-weight:900}
+</style>
+<main id="v-plan" class="view" hidden><div class="wrap">
+  <div class="ptitle"><h1><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#24123a"/><path d="M8 31h8v-7h8v-7h8" fill="none" stroke="#d4f53c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="9.5" r="4" fill="#ff5a36"/></svg>你的 4 週計畫</h1><p class="small" id="p-sub" style="font-size:15px"></p></div>
+  <div id="p-weeks"></div>
+</div></main>
+
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.lc{background:var(--card);border-radius:16px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.lc .pic{width:100%;height:70px;background:var(--bg)}.lc .pic svg{width:90px;height:68px}
+.lc b{font-size:16px}.lc span{font-size:13px;color:var(--mute)}
+</style>
+<main id="v-lib" class="view" hidden><div class="wrap">
+  <div class="ptitle"><h1><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#24123a"/><path d="M8 31h8v-7h8v-7h8" fill="none" stroke="#d4f53c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="9.5" r="4" fill="#ff5a36"/></svg>動作庫</h1><p class="small" style="font-size:15px">30 個新手動作，點開看步驟、常見錯誤和替代動作。</p></div>
+  <div class="filters" id="l-where"></div>
+  <div class="grid" id="l-grid"></div>
+</div></main>
+
+<style>
+.chat{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;white-space:pre-wrap}
+.me{align-self:flex-end;background:var(--pl);color:#fff;border-bottom-right-radius:4px}
+.ai{align-self:flex-start;background:var(--card);border-bottom-left-radius:4px}
+.ask{display:flex;gap:8px;position:sticky;bottom:84px;background:var(--bg);padding:8px 0}
+.qs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.qs .chip{flex:none}
+</style>
+<main id="v-coach" class="view" hidden><div class="wrap">
+  <div class="ptitle"><h1><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#24123a"/><path d="M8 31h8v-7h8v-7h8" fill="none" stroke="#d4f53c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="9.5" r="4" fill="#ff5a36"/></svg>AI 教練</h1><p class="small" style="font-size:15px">器材怎麼用、哪裡痠、怎麼吃，都可以問。<span id="c-left"></span></p></div>
+  <div class="qs" id="c-qs"></div>
+  <div class="chat" id="c-chat" aria-live="polite"></div>
+  <form class="ask" id="c-form"><input id="c-in" placeholder="例如：腿推機座椅要調多前面？" autocomplete="off"><button class="btn">問</button></form>
+  <p class="small">AI 回答僅供參考，不是醫療建議。身體疼痛請停止運動並就醫。</p>
+</div></main>
+
+<style>
+.pbar{height:14px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0}.pbar i{display:block;height:100%;background:var(--co)}
+.big{font-size:40px;font-weight:900;line-height:1}
+.foods{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px}
+.food{border:2px solid var(--line);border-radius:12px;padding:6px 10px;text-align:left;font-size:14px}.food b{display:block;font-size:15px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.price{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+</style>
+<main id="v-me" class="view" hidden><div class="wrap">
+  <div class="ptitle"><h1><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#24123a"/><path d="M8 31h8v-7h8v-7h8" fill="none" stroke="#d4f53c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="9.5" r="4" fill="#ff5a36"/></svg>我的</h1></div>
+  <div class="card"><h2>本週進度</h2><p class="big" id="m-week"></p><p class="small" id="m-total" style="margin:6px 0 0"></p></div>
+  <div class="card">
+    <h2>今天的蛋白質</h2>
+    <div class="row"><label for="m-w" style="flex:none">體重</label><input id="m-w" type="number" inputmode="decimal" min="30" max="200" style="max-width:110px"><span>公斤</span></div>
+    <p style="margin:10px 0 0"><span class="big" id="m-pg">0</span> / <b id="m-pt">0</b> 克</p>
+    <div class="pbar"><i id="m-pb" style="width:0"></i></div>
+    <p class="small" id="m-pnote" style="margin:0"></p>
+    <div class="foods" id="m-foods"></div>
+    <div class="row" style="margin-top:10px"><button class="ghost" id="m-undo">復原上一筆</button><button class="ghost" id="m-clear">今天歸零</button></div>
+    <p class="small">數值為常見份量的大約值，以包裝標示為準。</p>
+  </div>
+  <div class="card"><h2>健身房指南</h2><p style="margin:0 0 10px">第一次進門的 5 個步驟與基本禮儀。</p><button class="btn" data-guide>打開指南</button></div>
+  <div class="card">
+    <h2 id="m-trial"></h2>
+    <p style="margin:0">如果試用結束後要繼續使用，你願意每月付多少？</p>
+    <div class="price" id="m-price"></div>
+    <p class="small" id="m-pmsg">示範版：尚未串接金流，選擇只存在這台裝置。</p>
+  </div>
+  <div class="card"><h2>我的設定</h2><p id="m-prof" style="margin:0 0 10px"></p><div class="row"><button class="btn" data-retake>重新填寫問卷</button><button class="ghost" id="m-tour">再看一次使用教學</button></div><div class="row" style="margin-top:8px"><button class="ghost" id="m-reset">清除所有紀錄</button></div><div id="m-confirm" hidden style="margin-top:10px"><p style="margin:0 0 8px">確定要清除所有紀錄（包含蛋白質與訓練紀錄）嗎？</p><div class="row"><button class="btn" id="m-yes">確定清除</button><button class="ghost" id="m-no">取消</button></div></div></div>
+  <p class="small">本 App 提供一般健身資訊，不是醫療建議。有慢性病、舊傷或懷孕者，開始運動前請先諮詢醫師。</p>
+  <p class="small" style="padding-bottom:16px">第一步 v1.1 ・ © 2026 肌不可失運動科技股份有限公司</p>
+</div></main>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:8px 0 6px;color:var(--mute)}
+nav button[aria-current=page]{color:var(--co2);font-weight:700}
+nav svg{width:24px;height:24px}
+</style>
+<nav id="nav"></nav>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(20,10,34,.55);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px 28px}
+.sheet h2{font-size:26px;font-weight:900}
+.sheet .pic{width:100%;height:140px;margin:12px 0}.sheet .pic svg{width:180px;height:135px}
+.sheet ol{padding-left:22px;margin:6px 0}.sheet li{margin:4px 0}
+.tag{display:inline-block;background:var(--card);border-radius:8px;padding:2px 8px;font-size:13px;margin-right:6px}
+.x{float:right;font-size:26px;width:44px}
+</style>
+<div class="ov" id="ov" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<style>
+.onb{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto}
+.onb .top{background:var(--co);color:#fff;padding:28px 0 22px}
+.onb h1{font-size:clamp(30px,8vw,42px);font-weight:900}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opt{border:2px solid var(--line);border-radius:16px;padding:12px 16px;text-align:left}.opt b{display:block;font-size:17px}.opt span{font-size:14px;color:var(--mute)}
+.opt[aria-pressed=true]{border-color:var(--co);background:var(--card)}
+.rev{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid var(--line);border-radius:16px;padding:10px 16px}.rev span{font-size:14px;color:var(--mute);display:block}.rev b{font-size:17px}
+.onb .wrap{max-width:560px}
+textarea{font:inherit;font-size:16px;width:100%;min-height:120px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg);color:var(--ink);resize:vertical}
+.dots{display:flex;gap:6px;margin-top:14px}.dots i{width:28px;height:6px;border-radius:4px;background:rgba(255,255,255,.35)}.dots i.on{background:var(--li)}
+</style>
+<div class="onb" id="onb" hidden>
+  <div class="top"><div class="wrap"><div class="row" style="margin-bottom:12px"><svg class="mark" style="width:44px;height:44px" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#24123a"/><path d="M8 31h8v-7h8v-7h8" fill="none" stroke="#d4f53c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="9.5" r="4" fill="#ff5a36"/></svg><b style="font-size:20px">肌不可失</b></div><p style="margin:0" id="o-step"></p><h1 id="o-q"></h1><div class="dots" id="o-dots"></div></div></div>
+  <div class="wrap"><p class="small" id="o-help" style="font-size:15px;margin-top:14px"></p><div class="opts" id="o-opts"></div>
+  <div class="row"><button class="ghost" id="o-back">上一步</button><button class="btn" id="o-next" style="flex:1">下一步</button></div>
+  <button class="ghost" id="o-cancel" style="width:100%;margin-top:10px" hidden>取消，保留原本的菜單</button>
+  <p class="small" style="margin-top:16px">開始前提醒：本 App 提供一般健身資訊，不是醫療建議。有慢性病、舊傷或懷孕者，請先諮詢醫師。</p></div>
+</div>
+
+<style>
+#tour{position:fixed;inset:0;z-index:30}
+#tour .hole{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(20,10,34,.72);transition:all .25s;pointer-events:none}
+#tour .tip{position:fixed;width:min(340px,calc(100vw - 32px));background:var(--bg);border-radius:18px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#tour .tip h3{font-size:18px;font-weight:900;margin-bottom:4px}#tour .tip p{margin:0 0 12px}
+@media(min-width:900px){
+ body{padding-bottom:0;padding-left:230px}
+ header{position:fixed;top:0;left:0;right:0;z-index:6}body{padding-top:72px}
+ nav{top:72px;bottom:0;right:auto;width:230px;grid-template-columns:1fr;align-content:start;border-top:0;border-right:1px solid var(--line);padding:16px 12px}
+ nav button{flex-direction:row;justify-content:flex-start;gap:14px;font-size:16px;padding:10px 16px;border-radius:12px}
+ nav button[aria-current=page]{background:var(--card)}
+ .wrap{max-width:1040px;padding:0 32px}
+ .tgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+ .tgrid aside{position:sticky;top:90px}
+ .ov{align-items:center}.sheet{border-radius:22px;max-width:600px;max-height:84vh}
+ .ask{bottom:0}
+ .onb .top .wrap{max-width:560px}
+}
+</style>
+<div id="tour" hidden><div class="hole"></div><div class="tip" role="dialog" aria-live="polite"><p class="small" id="tr-n" style="margin:0 0 4px"></p><h3 id="tr-t"></h3><p id="tr-p"></p><div class="row"><button class="ghost" id="tr-skip">略過教學</button><button class="btn" id="tr-next" style="flex:1">下一步</button></div></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const KEY='firststep-v1';
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S)S={profile:null,start:null,done:{},protein:{date:'',items:[]},ai:{date:'',n:0},price:null};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+// pictograms by movement pattern
+const P={
+sq:'<circle cx="60" cy="16" r="8"/><path d="M58 25 52 50M52 50 74 52 72 78M56 32 84 34M30 80h70"/>',
+hi:'<circle cx="88" cy="28" r="8"/><path d="M82 35 48 46M48 46 50 80M76 40 74 64M66 64h16M30 82h70"/>',
+pu:'<circle cx="94" cy="38" r="8"/><path d="M87 44 30 62M82 46 84 72M30 62 20 70M14 74h96"/>',
+pl:'<circle cx="38" cy="22" r="8"/><path d="M40 30 44 60M44 60 86 64M42 40 82 42M82 42h18M100 30v26M20 74h90"/>',
+co:'<circle cx="92" cy="46" r="8"/><path d="M85 52 24 62M84 54 80 70h18M24 62 16 70M10 72h100"/>',
+ca:'<circle cx="60" cy="14" r="8"/><path d="M60 23 58 50M58 50 46 78M58 50 74 76M60 30 46 46M60 30 74 40M30 82h62"/>'};
+const svg=k=>`<svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`;
+
+// exercises: id,name,pattern,where(h/g/b),equipment,type,steps,mistake,alternative
+const EX=[
+['march','原地踏步熱身','ca','b','無','time',['站直，雙手自然擺動','膝蓋抬到舒服的高度，原地踏步','呼吸穩定、能講話的速度就好'],'一開始就衝太快，喘到做不了後面的動作','覺得太簡單：改成原地高抬腿'],
+['sq','徒手深蹲','sq','b','無','reps',['雙腳與肩同寬，腳尖微微朝外','屁股往後坐，像要坐椅子，胸口朝前','蹲到大腿接近水平，腳跟踩地站起來'],'膝蓋往內夾、腳跟離地','太難：坐椅深蹲'],
+['boxsq','坐椅深蹲','sq','b','穩固椅子','reps',['椅子靠牆放，站在椅子前','慢慢坐下，屁股輕碰椅面','不要坐實，馬上用腳跟推地站起'],'整個人跌坐到椅子上','太簡單：徒手深蹲'],
+['lunge','原地分腿蹲','sq','b','無','side',['一腳在前一腳在後，前後約一大步','身體直直往下降，後膝靠近地面','前腳腳跟推地回到起點，做完換邊'],'前膝往內倒、身體前傾太多','太難：扶牆或扶椅背做'],
+['stepup','登階','sq','b','樓梯或穩固箱子','side',['一腳整個踩上階梯','用上面那隻腳的力量把身體帶上去','慢慢放下，做完換邊'],'用下面那隻腳蹬地借力','太難：選更低的階梯'],
+['glute','臀橋','hi','b','瑜珈墊','reps',['躺下，屈膝、腳踩地，與髖同寬','腳跟推地，把屁股抬到肩膀、髖、膝成一直線','頂端停 1 秒，慢慢放下'],'用腰往上拱，而不是用屁股出力','太簡單：單腳臀橋'],
+['superman','超人式','hi','b','瑜珈墊','reps',['趴下，手臂往前伸直','同時把手和腳抬離地面一點點','停 2 秒再放下，脖子保持放鬆'],'抬太高、頭往上仰','太難：只抬手或只抬腳'],
+['wallpu','牆壁伏地挺身','pu','b','牆壁','reps',['面對牆站，手掌貼牆、與肩同寬','身體打直，彎手肘讓胸口靠近牆','推回起點，全程身體像一塊板子'],'屁股往後翹、只動頭','太簡單：斜板伏地挺身'],
+['inclpu','斜板伏地挺身','pu','b','穩固桌子或椅子','reps',['雙手撐在桌緣，雙腳往後退','身體從頭到腳一直線','胸口靠近桌緣再推起'],'腰往下塌','太難：牆壁伏地挺身'],
+['kneepu','跪姿伏地挺身','pu','b','瑜珈墊','reps',['雙膝著地，雙手比肩稍寬','從頭到膝蓋保持一直線','胸口靠近地面再推起'],'屁股翹高、手肘往外開太大','太難：斜板伏地挺身'],
+['bandrow','彈力帶划船','pl','h','彈力帶','reps',['坐在地上，彈力帶勾住腳底','雙手握住，背打直','手肘往後拉到身側，感覺肩胛骨夾起來'],'用身體往後倒來拉','沒有彈力帶：超人式'],
+['plank','平板支撐','co','b','瑜珈墊','hold',['手肘在肩膀正下方，前臂著地','腳尖撐地，身體從頭到腳一直線','肚子微微收緊，正常呼吸'],'憋氣、屁股翹太高或腰塌','太難：膝蓋著地版'],
+['sideplank','側棒式','co','b','瑜珈墊','hold',['側躺，手肘在肩膀正下方','把屁股抬起，身體成一直線','做完換邊'],'屁股往下掉','太難：膝蓋著地版'],
+['deadbug','死蟲式','co','b','瑜珈墊','side',['躺下，手朝天花板，膝蓋 90 度抬起','下背貼地，一手一腳（對側）慢慢伸遠','回來換另一組手腳'],'下背離開地面','太難：只動腳'],
+['birddog','鳥狗式','co','b','瑜珈墊','side',['四足跪姿，手在肩下、膝在髖下','對側手腳同時伸直，身體不晃','停 2 秒收回，換邊'],'伸腳時骨盆歪斜','太難：只伸腳'],
+['treadmill','跑步機快走','ca','g','跑步機','time',['先夾好安全夾，站在兩側踏板上','按開始，速度從 4 開始','踩上跑帶，調到微喘但能講話的速度'],'一開始就跑、一直抓扶手','膝蓋不適：改騎腳踏車'],
+['bike','固定式腳踏車','ca','g','腳踏車機','time',['座椅高度：踩到最低點時膝蓋微彎','阻力從低段開始','穩定踩踏，維持微喘'],'座椅太低，膝蓋壓力大','不適合：跑步機快走'],
+['elliptical','橢圓機','ca','g','橢圓機','time',['站上踏板，雙手握把手','前後推動，阻力從低開始','身體站直，不要靠在把手上'],'整個人趴在機器上','不適合：跑步機快走'],
+['legpress','腿推機','sq','g','腿推機','reps',['調椅背，坐好後膝蓋約 90 度','腳踩平台中間，與肩同寬','推到腿快伸直（不要鎖死），慢慢回來'],'膝蓋完全伸直鎖死、屁股離開座椅','替代：高腳杯深蹲'],
+['gobletsq','高腳杯深蹲','sq','g','啞鈴','reps',['雙手捧一個啞鈴在胸前','雙腳與肩同寬，屁股往後坐下','腳跟推地站起，胸口保持朝前'],'啞鈴太重導致彎腰','替代：腿推機'],
+['legext','腿伸展機','sq','g','腿伸展機','reps',['調整椅背讓膝蓋對齊機器轉軸','腳踝前側靠住滾筒','把腿踢直，慢慢放回'],'用甩的、速度太快','替代：坐椅深蹲'],
+['legcurl','腿後勾機','hi','g','腿後勾機','reps',['調整讓膝蓋對齊轉軸','滾筒放在腳踝後側','把腳往下勾，慢慢放回'],'屁股離開座椅借力','替代：臀橋'],
+['rdl','啞鈴羅馬尼亞硬舉','hi','g','啞鈴','reps',['雙手拿啞鈴站直，膝蓋微彎','屁股往後推，背保持平直，啞鈴沿大腿往下','感覺大腿後側拉緊時，推髖站回來'],'彎腰駝背、啞鈴離身體太遠','太難：臀橋'],
+['dbbridge','啞鈴臀橋','hi','g','啞鈴、墊子','reps',['躺下，啞鈴放在髖部用手扶好','腳跟推地把屁股抬起','頂端停 1 秒，慢慢放下'],'用腰拱起來','替代：臀橋'],
+['chestpress','坐姿胸推機','pu','g','胸推機','reps',['調座椅讓把手在胸口中段高度','背貼椅背，握住把手','往前推到手快伸直，慢慢回來'],'聳肩、推的時候背離開椅背','替代：啞鈴臥推'],
+['dbpress','啞鈴臥推','pu','g','啞鈴、臥推椅','reps',['躺在椅上，啞鈴在胸口兩側','往上推到手臂接近伸直','慢慢放下到胸口高度'],'啞鈴太重、放下時失控','替代：坐姿胸推機'],
+['shoulderpress','坐姿肩推機','pu','g','肩推機','reps',['調座椅讓把手在肩膀高度','背貼椅背','往上推到手快伸直，慢慢放下'],'腰往前挺、聳肩','替代：斜板伏地挺身'],
+['latpull','滑輪下拉','pl','g','滑輪下拉機','reps',['調好大腿護墊，坐下壓住大腿','雙手比肩寬握橫桿','把桿子拉到上胸，手肘往下往後'],'身體往後倒太多、拉到脖子後面','替代：坐姿划船機'],
+['seatedrow','坐姿划船機','pl','g','划船機','reps',['坐好，胸口靠住護墊或背打直','握住把手','手肘往後拉，肩胛骨夾起來，慢慢放回'],'用身體往後倒來拉','替代：單手啞鈴划船'],
+['dbrow','單手啞鈴划船','pl','g','啞鈴、平板椅','side',['一手一膝撐在椅子上，背打平','另一手拿啞鈴自然垂下','把啞鈴拉到腰側，慢慢放下，做完換邊'],'轉身甩上去','替代：坐姿划船機']
+].map(a=>({id:a[0],n:a[1],p:a[2],w:a[3],eq:a[4],t:a[5],st:a[6],err:a[7],alt:a[8]}));
+const E=Object.fromEntries(EX.map(e=>[e.id,e]));
+
+// session templates: each slot [easy (week 1-2), hard (week 3-4)]
+const T={
+hA:[['march'],['boxsq','sq'],['wallpu','inclpu'],['bandrow'],['glute'],['plank']],
+hB:[['march'],['lunge'],['inclpu','kneepu'],['superman'],['stepup'],['deadbug','birddog']],
+gA:[['treadmill'],['legpress'],['chestpress'],['latpull'],['legcurl'],['plank']],
+gB:[['bike'],['gobletsq'],['shoulderpress'],['seatedrow'],['glute','rdl'],['deadbug']]};
+const GOAL={muscle:['增肌','8–12',1.6],fat:['減脂','12–15',1.6],health:['變健康','10–12',1.2]};
+const WHERE={home:'在家',gym:'健身房',mix:'健身房＋在家'};
+
+function sessions(){
+  const p=S.profile,n=p.days*4,out=[];
+  for(let i=0;i<n;i++){
+    const w=Math.floor(i/p.days)+1,ab=i%2?'B':'A';
+    const k=(p.where==='home'?'h':p.where==='gym'?'g':(ab==='A'?'g':'h'))+ab;
+    out.push({i,w,ab,k,ex:T[k].map(s=>s[w>2&&s[1]?1:0])});
+  }
+  return out;
+}
+function rx(id,w){
+  const e=E[id],sets=w<3?2:3,r=GOAL[S.profile.goal][1];
+  if(e.t==='time')return`${[5,5,8,8][w-1]} 分鐘熱身`;
+  if(e.t==='hold')return`${sets} 組 × ${[20,25,30,35][w-1]} 秒`+(id==='sideplank'?'（每邊）':'');
+  if(e.t==='side')return`${sets} 組 × 每邊 ${e.p==='co'?'6–8':r} 下`;
+  return`${sets} 組 × ${r} 下`;
+}
+function lastFeel(id){
+  let best=null;
+  for(const k in S.done){const d=S.done[k];if(d.feel&&d.feel[id]&&(!best||d.date>=best.date))best={date:d.date,f:d.feel[id]}}
+  return best&&best.f;
+}
+const FEEL={l:'太輕',ok:'剛好',h:'太重'};
+const nextIdx=()=>{const all=sessions();const s=all.find(s=>!S.done[s.i]);return s?s.i:-1};
+let cur={checks:{},feel:{}};
+
+function renderToday(){
+  const all=sessions(),ni=nextIdx();
+  $('#hdr').textContent=`${GOAL[S.profile.goal][0]}・${WHERE[S.profile.where]}`;
+  const doneN=Object.keys(S.done).length;
+  $('#t-bar').style.width=(doneN/all.length*100)+'%';
+  $('#t-prog').textContent=`4 週計畫已完成 ${doneN} / ${all.length} 次`;
+  if(ni<0){
+    $('#t-kicker').textContent='恭喜';$('#t-title').textContent='你完成了第一個月！';
+    $('#t-sub').textContent='你已經不是新手了。可以到「我的」重新填問卷，開始下一輪。';
+    $('#t-list').innerHTML='';$('#t-finish').hidden=true;$('#t-note').hidden=true;$('#t-first').hidden=true;renderTip();return;
+  }
+  const s=all[ni];
+  $('#t-finish').hidden=false;$('#t-note').hidden=false;
+  $('#t-kicker').textContent=`第 ${s.w} 週・第 ${ni%S.profile.days+1} 次`;
+  $('#t-title').textContent=`今天：全身訓練 ${s.ab}`;
+  $('#t-sub').textContent=`${s.ex.length} 個動作，約 ${s.w<3?25:35} 分鐘。組間休息 60–90 秒。`;
+  $('#t-first').hidden=!(doneN===0&&s.k[0]==='g');
+  $('#t-list').innerHTML=s.ex.map(id=>{
+    const e=E[id],lf=lastFeel(id),on=!!cur.checks[id];
+    const h=lf==='l'?'上次覺得太輕：這次加一點重量或多做 2 下':lf==='h'?'上次覺得太重：這次減輕一點，動作做標準最重要':'';
+    return`<li class="ex"><div class="pic">${svg(e.p)}</div><div><button class="name" data-ex="${id}"><h3>${e.n}</h3></button><div class="rx">${rx(id,s.w)}</div>${h?`<div class="hint">${h}</div>`:''}</div>
+    <button class="chk" data-chk="${id}" aria-pressed="${on}" aria-label="完成 ${e.n}">${on?'✓':''}</button>
+    ${on?`<div class="feel">${Object.entries(FEEL).map(([k,v])=>`<button class="chip" data-feel="${id}:${k}" aria-pressed="${cur.feel[id]===k}">${v}</button>`).join('')}</div>`:''}</li>`}).join('');
+  $('#t-finish').disabled=!Object.values(cur.checks).some(Boolean);
+  renderTip();
+}
+function renderTip(){
+  const f=S.profile.fear||[],tips=[];
+  if(f.includes('look'))tips.push(['怕被別人看？','健身房平日下午 2–5 點通常人最少。其實大家都在專心看自己，沒有人在看你。']);
+  if(f.includes('hurt'))tips.push(['怕受傷？','重量先選「可以輕鬆做 15 下」的程度。動作標準比重量重要，痛就停。']);
+  if(f.includes('how'))tips.push(['不會用器材？','點動作名稱就有步驟和常見錯誤。機器上通常也貼有圖示，看不懂可以直接問 AI 教練。']);
+  if(f.includes('quit'))tips.push(['怕撐不下去？','目標只有一個：這週完成 '+S.profile.days+' 次。做得不完美也算數。']);
+  if(!tips.length)tips.push(['小提醒','訓練後 1–2 天肌肉痠痛很正常，通常 2–3 天會消退。']);
+  const t=tips[new Date().getDate()%tips.length];
+  $('#t-tip').innerHTML=`<h2>${t[0]}</h2><p style="margin:0">${t[1]}</p>`;
+}
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.chk){const id=b.dataset.chk;cur.checks[id]=!cur.checks[id];if(!cur.checks[id])delete cur.feel[id];renderToday()}
+  else if(b.dataset.feel){const[id,k]=b.dataset.feel.split(':');cur.feel[id]=k;renderToday()}
+  else if(b.dataset.ex)openEx(b.dataset.ex);
+  else if(b.dataset.guide!==undefined)openGuide();
+  else if(b.dataset.sess!==undefined)openSess(+b.dataset.sess);
+  else if(b.dataset.tab)go(b.dataset.tab);
+});
+$('#t-finish').onclick=()=>{
+  const ni=nextIdx();S.done[ni]={date:today(),feel:{...cur.feel},n:Object.values(cur.checks).filter(Boolean).length};
+  cur={checks:{},feel:{}};save();
+  const left=sessions().length-Object.keys(S.done).length;
+  sheet(`<div class="done"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#ff5a36" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3L17 9"/></svg><h2>做到了！</h2><p>今天的訓練已記錄。${left?`再 ${left} 次就完成第一個月。`:'第一個月全部完成！'}</p><p class="small">記得補充蛋白質和水分，今晚早點睡。</p><button class="btn" data-close style="width:100%">好</button></div>`);
+  renderToday();
+};
+
+function renderPlan(){
+  const all=sessions(),ni=nextIdx(),p=S.profile;
+  $('#p-sub').textContent=`每週 ${p.days} 次・${WHERE[p.where]}・${GOAL[p.goal][0]}。第 3 週起動作升級、組數增加。錯過一天沒關係，下次接著做。`;
+  let h='';
+  for(let w=1;w<=4;w++){
+    h+=`<div class="wk"><h2>第 ${w} 週</h2><div class="sess">`+all.filter(s=>s.w===w).map(s=>{
+      const d=S.done[s.i];return`<button class="sb ${d?'ok':s.i===ni?'nx':''}" data-sess="${s.i}"><b>全身 ${s.ab}${d?' ✓':''}</b><small>${d?d.date.slice(5).replace('-','/')+' 完成':s.i===ni?'下一次':s.k[0]==='g'?'健身房':'在家'}</small></button>`}).join('')+`</div></div>`;
+  }
+  $('#p-weeks').innerHTML=h;
+}
+function openSess(i){
+  const s=sessions()[i];
+  sheet(`<button class="x" data-close aria-label="關閉">×</button><h2>第 ${s.w} 週・全身 ${s.ab}</h2><p class="small">${s.k[0]==='g'?'健身房':'在家'}</p><ul class="list">${s.ex.map(id=>`<li class="ex" style="grid-template-columns:64px minmax(0,1fr)"><div class="pic">${svg(E[id].p)}</div><div><button class="name" data-ex="${id}"><h3>${E[id].n}</h3></button><div class="rx">${rx(id,s.w)}</div></div></li>`).join('')}</ul>`);
+}
+
+let lf='all';
+function renderLib(){
+  $('#l-where').innerHTML=[['all','全部'],['home','在家可做'],['gym','健身房']].map(([k,v])=>`<button class="chip" data-lf="${k}" aria-pressed="${lf===k}">${v}</button>`).join('');
+  const list=EX.filter(e=>lf==='all'||(lf==='home'?e.w!=='g':e.w==='g'));
+  $('#l-grid').innerHTML=list.map(e=>`<button class="lc" data-ex="${e.id}"><div class="pic">${svg(e.p)}</div><b>${e.n}</b><span>${e.eq}</span></button>`).join('');
+}
+$('#l-where').addEventListener('click',ev=>{const b=ev.target.closest('[data-lf]');if(b){lf=b.dataset.lf;renderLib()}});
+
+function openEx(id){
+  const e=E[id],lfv=lastFeel(id);
+  sheet(`<button class="x" data-close aria-label="關閉">×</button><h2>${e.n}</h2><p style="margin:6px 0"><span class="tag">${e.w==='g'?'健身房':'在家可做'}</span><span class="tag">器材：${e.eq}</span></p>
+  <div class="pic">${svg(e.p)}</div><p class="small" style="margin-top:-6px">示意圖</p>
+  <h3 style="margin-top:10px">怎麼做</h3><ol>${e.st.map(x=>`<li>${x}</li>`).join('')}</ol>
+  <h3 style="margin-top:12px">常見錯誤</h3><p style="margin:4px 0">${e.err}</p>
+  <h3 style="margin-top:12px">替代動作</h3><p style="margin:4px 0">${e.alt}</p>
+  ${lfv?`<p class="hint">你上次的感受：${FEEL[lfv]}</p>`:''}
+  <button class="ghost" style="width:100%;margin-top:12px" data-askabout="${id}">問 AI 教練這個動作</button>`);
+}
+function openGuide(){
+  const steps=[['出發前','穿運動鞋和好活動的衣服，帶毛巾、水壺、鎖頭。吃過飯 1–2 小時再去。'],['櫃台','說「我是新會員／第一次來」，請他們帶你認識環境，很多健身房有免費器材導覽。'],['換衣服、熱身','東西鎖進置物櫃。先在跑步機或腳踏車上熱身 5 分鐘，順便觀察環境。'],['照菜單做','打開今天的訓練，一個一個做。機器旁通常貼有使用圖示，座椅高度先調好再開始。'],['收操、離開','走 3–5 分鐘慢慢緩和，回來按「完成今天的訓練」。']];
+  const rules=['用完器材用毛巾或消毒噴霧擦乾淨','啞鈴、槓片用完放回原位','組間休息時，有人在等就讓對方輪流用','不確定有沒有人在用，直接問「請問這台有人用嗎？」'];
+  sheet(`<button class="x" data-close aria-label="關閉">×</button><h2>第一次進健身房</h2><p class="small">5 個步驟，照著走就好。</p><ol>${steps.map(s=>`<li><b>${s[0]}</b>：${s[1]}</li>`).join('')}</ol><h3 style="margin-top:14px">基本禮儀</h3><ul>${rules.map(r=>`<li>${r}</li>`).join('')}</ul><button class="btn" data-close style="width:100%;margin-top:10px">我準備好了</button>`);
+}
+const ov=$('#ov');
+function sheet(html){$('#sheet').innerHTML=html;ov.hidden=false;const f=$('#sheet button');f&&f.focus()}
+ov.addEventListener('click',ev=>{if(ev.target===ov||ev.target.closest('[data-close]'))ov.hidden=true;const a=ev.target.closest('[data-askabout]');if(a){ov.hidden=true;go('coach');ask(`${E[a.dataset.askabout].n}要注意什麼？新手重量要怎麼選？`)}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')ov.hidden=true});
+
+// AI coach
+const LIMIT=20,chat=[];let sampleFn=null,busy=false;
+const QS=['第一次去健身房要做什麼？','練完很痠正常嗎？','一天要吃多少蛋白質？','多久會看到效果？','膝蓋不舒服可以練腿嗎？'];
+function left(){if(S.ai.date!==today())S.ai={date:today(),n:0};return LIMIT-S.ai.n}
+function renderCoach(){
+  $('#c-qs').innerHTML=QS.map(q=>`<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join('');
+  $('#c-left').textContent=`今天還可以問 ${left()} 題。`;
+  if(!chat.length)addMsg('ai','嗨！我是你的 AI 教練。不管多基本的問題都可以問，沒有笨問題。');
+}
+function addMsg(who,text){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;$('#c-chat').appendChild(d);if(who!=='sys')chat.push({who,text});d.scrollIntoView({block:'end',behavior:'smooth'});return d}
+$('#c-qs').addEventListener('click',ev=>{const b=ev.target.closest('[data-q]');if(b)ask(b.dataset.q)});
+$('#c-form').addEventListener('submit',ev=>{ev.preventDefault();const v=$('#c-in').value.trim();if(v){$('#c-in').value='';ask(v)}});
+function fallback(q){
+  const r=[[/痠|酸/,'訓練後 1–2 天肌肉痠痛很正常，叫延遲性肌肉痠痛，通常 2–3 天就會好。可以散步、伸展、睡飽。如果是關節刺痛、腫起來或痛到睡不著，就要停下來看醫生。'],
+  [/蛋白/,'一般建議每公斤體重約 1.2–1.6 克蛋白質，想增肌可以抓 1.6 克。到「我的」輸入體重，就會算出你的目標和常見食物換算。'],
+  [/效果|多久/,'通常 2–4 週會覺得體力變好、動作變順；外觀上的變化大約要 8–12 週。重點是每週穩定做到，而不是每次都很拚。'],
+  [/膝|痛|傷/,'有疼痛時先停止會痛的動作，可以改做不會痛的替代動作。如果疼痛持續或有舊傷，請先給醫師或物理治療師評估再練。'],
+  [/健身房|第一次/,'第一次去：跟櫃台說你是新手，請他們帶你認識環境；先熱身 5 分鐘，再照 App 的菜單一個一個做。首頁或「我的」有完整的 5 步驟指南。'],
+  [/器材|機|怎麼用|調/,'機器先調座椅：讓關節對齊機器的轉軸、把手在要用力的位置。重量從最輕開始試，能標準做 15 下再慢慢加。動作庫裡每個器材都有步驟和常見錯誤。']];
+  const m=r.find(x=>x[0].test(q));return(m?m[1]:'這題我先記下來了。可以先看看動作庫的步驟說明；有疼痛或身體狀況的問題，請以醫師建議為準。')+'\n\n（目前是離線回答）';
+}
+async function ask(q){
+  if(busy)return;
+  if(left()<=0){addMsg('ai','今天的提問次數用完了，明天再來問吧！');return}
+  addMsg('me',q);busy=true;
+  const out=addMsg('ai','思考中…');
+  S.ai.n++;save();$('#c-left').textContent=`今天還可以問 ${left()} 題。`;
+  if(!sampleFn){try{sampleFn=await Promise.race([claude.use('sample'),new Promise(r=>setTimeout(()=>r(null),8000))])}catch(e){sampleFn=null}}
+  if(!sampleFn){out.textContent=fallback(q);chat[chat.length-1].text=out.textContent;busy=false;return}
+  const p=S.profile,ni=nextIdx(),s=ni>=0?sessions()[ni]:null;
+  const sys=`你是「第一步」健身 App 的 AI 教練。對象是完全沒有基礎、可能不敢進健身房的新手。
+用繁體中文（台灣用語）回答，3–6 句，口吻溫和、像朋友，具體可操作，不用 markdown 標記。
+使用者：目標${GOAL[p.goal][0]}，每週 ${p.days} 次，在${WHERE[p.where]}訓練${p.weight?`，體重約 ${p.weight} 公斤`:''}。擔心的事：${label('fear',p.fear||[])}。
+${s?`下一次課表（第 ${s.w} 週）：${s.ex.map(id=>E[id].n+' '+rx(id,s.w)).join('、')}。`:''}
+安全規則：不做診斷；提到疼痛、頭暈、胸悶、舊傷、慢性病或懷孕時，請對方停止相關動作並諮詢醫師或物理治療師。不建議藥物或補充劑劑量，不給極端節食或熱量建議。`;
+  const hist=chat.slice(-9,-1).filter(m=>m.who==='me'||m.who==='ai').map(m=>({role:m.who==='me'?'user':'assistant',content:m.text}));
+  while(hist.length&&hist[0].role!=='user')hist.shift();
+  const msgs=[...hist,{role:'user',content:sys+'\n\n使用者的問題：'+q}];
+  try{
+    const r=await sampleFn(msgs,{cache:false,modelTier:'quick',onText:({text})=>{out.textContent=text}});
+    out.textContent=r.text;chat[chat.length-1].text=r.text;
+  }catch(e){
+    out.textContent=e&&e.code==='rate_limited'?'現在問的人有點多，稍等一下再試。':fallback(q);chat[chat.length-1].text=out.textContent;
+    if(e&&e.code==='not_granted')sampleFn=null;
+  }
+  busy=false;
+}
+
+// me
+const FOODS=[['雞蛋 1 顆',7],['雞胸肉 100 克',23],['無糖豆漿 1 杯',12],['鮮奶 1 杯',8],['板豆腐 半盒',13],['希臘優格 1 盒',10],['鮪魚罐頭 1 罐',20],['乳清蛋白 1 匙',22]];
+function renderMe(){
+  const p=S.profile,all=sessions();
+  const wkStart=(()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+  const thisWeek=Object.values(S.done).filter(d=>d.date>=wkStart).length;
+  $('#m-week').textContent=`${thisWeek} / ${p.days} 次`;
+  $('#m-total').textContent=`本週目標 ${p.days} 次，4 週計畫共完成 ${Object.keys(S.done).length} / ${all.length} 次。`;
+  if(S.protein.date!==today())S.protein={date:today(),items:[]};
+  $('#m-w').value=p.weight||'';
+  const tgt=p.weight?Math.round(p.weight*GOAL[p.goal][2]):0,got=S.protein.items.reduce((a,b)=>a+b,0);
+  $('#m-pg').textContent=got;$('#m-pt').textContent=tgt||'—';
+  $('#m-pb').style.width=tgt?Math.min(100,got/tgt*100)+'%':'0';
+  $('#m-pnote').textContent=tgt?`以 ${GOAL[p.goal][0]}目標每公斤 ${GOAL[p.goal][2]} 克計算。${got>=tgt?'今天達標了！':'還差 '+(tgt-got)+' 克。'}`:'輸入體重就能算出每日目標。';
+  $('#m-foods').innerHTML=FOODS.map(([n,g],i)=>`<button class="food" data-food="${i}"><b>${n}</b>約 ${g} 克</button>`).join('');
+  const start=new Date(S.start+'T00:00:00'),day=Math.floor((new Date()-start)/864e5)+1;
+  $('#m-trial').textContent=day<=7?`免費試用第 ${day} / 7 天`:'免費試用已結束';
+  $('#m-price').innerHTML=['NT$99','NT$149','NT$199','不會付費'].map(v=>`<button class="chip" data-price="${v}" aria-pressed="${S.price===v}">${v}${v.startsWith('NT')?' / 月':''}</button>`).join('');
+  $('#m-prof').textContent=`目標：${GOAL[p.goal][0]}・每週 ${p.days} 次・${WHERE[p.where]}`;
+}
+$('#m-w').addEventListener('change',()=>{const v=parseFloat($('#m-w').value);S.profile.weight=v>=30&&v<=200?v:null;save();renderMe()});
+$('#m-foods').addEventListener('click',ev=>{const b=ev.target.closest('[data-food]');if(b){S.protein.items.push(FOODS[+b.dataset.food][1]);save();renderMe()}});
+$('#m-undo').onclick=()=>{S.protein.items.pop();save();renderMe()};
+$('#m-clear').onclick=()=>{S.protein.items=[];save();renderMe()};
+$('#m-price').addEventListener('click',ev=>{const b=ev.target.closest('[data-price]');if(b){S.price=b.dataset.price;save();renderMe();$('#m-pmsg').textContent='謝謝！已記下你的選擇（示範版：只存在這台裝置）。'}});
+$('#m-reset').onclick=()=>{$('#m-confirm').hidden=false};
+$('#m-no').onclick=()=>{$('#m-confirm').hidden=true};
+$('#m-yes').onclick=()=>{S={profile:null,start:null,done:{},protein:{date:'',items:[]},ai:{date:'',n:0},price:null,toured:false};cur={checks:{},feel:{}};save();$('#m-confirm').hidden=true;startOnb()};
+
+// nav
+const TABS=[['today','今天','M4 12h3l3-7 4 14 3-7h3'],['plan','計畫','M5 4h14v16H5zM9 2v4M15 2v4M5 9h14'],['lib','動作庫','M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12'],['coach','AI 教練','M4 5h16v11H9l-5 4z'],['me','我的','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6']];
+$('#nav').innerHTML=TABS.map(([k,v,d])=>`<button data-tab="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>${v}</button>`).join('');
+function go(t){
+  if(!TABS.some(x=>x[0]===t))t='today';
+  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+t);
+  document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  ({today:renderToday,plan:renderPlan,lib:renderLib,coach:renderCoach,me:renderMe})[t]();
+  if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t);
+  scrollTo(0,0);
+}
+addEventListener('hashchange',()=>S.profile&&go(location.hash.slice(1)));
+
+// onboarding
+const Q=[
+ {k:'goal',q:'你想要的是？',h:'選一個最主要的就好，之後可以改。',o:[['muscle','增肌','想變結實、有線條'],['fat','減脂','想瘦一點、體態變好'],['health','變健康','想有體力、不容易累']]},
+ {k:'days',q:'一週可以練幾天？',h:'寧可少一點但做得到。新手建議 3 天。',o:[[2,'2 天','很忙，先養成習慣'],[3,'3 天','最推薦的起點'],[4,'4 天','時間比較多']]},
+ {k:'where',q:'你會在哪裡練？',h:'還沒加入健身房也沒關係，在家一樣能開始。',o:[['home','在家','只用身體重量和椅子、牆壁'],['gym','健身房','已有會員或打算加入'],['mix','兩邊都會','健身房和在家輪流']]},
+ {k:'fear',q:'你最擔心什麼？',h:'可以複選，我們會給你對應的小建議。',multi:1,o:[['how','不會用器材','怕看起來很外行'],['look','怕被別人看','不想在人多的地方出糗'],['hurt','怕受傷','擔心姿勢錯誤'],['quit','怕撐不下去','以前常常三天捕魚兩天曬網']]},
+ {k:'note',q:'有自己的問題想問教練嗎？',h:'選填。例如：膝蓋以前受過傷可以練嗎？每天只有 20 分鐘怎麼辦？菜單產生後，AI 教練會直接回答你。',text:1,o:[]}];
+let oi=-1,ans={fear:[]},retaking=false,pendingQ='';
+function askPending(){const q=pendingQ;pendingQ='';if(!q)return;go('coach');addMsg('ai','你在問卷裡留了一個問題，我先幫你回答：');ask(q)}
+function startOnb(re){
+  retaking=!!re;
+  ans=re&&S.profile?{goal:S.profile.goal,days:S.profile.days,where:S.profile.where,fear:[...(S.profile.fear||[])],note:''}:{fear:[],note:''};
+  oi=re?0:-1;$('#onb').hidden=false;renderOnb();$('#onb').scrollTop=0;
+}
+const label=(k,v)=>{if(k==='note')return v&&v.trim()?v.trim():'（沒有填寫）';const q=Q.find(x=>x.k===k);if(k==='fear')return v.length?v.map(x=>q.o.find(o=>o[0]===x)[1]).join('、'):'沒有特別擔心';const o=q.o.find(o=>o[0]===v);return o?o[1]:'未填'};
+function renderOnb(){
+  $('#o-cancel').hidden=!retaking;
+  $('#o-back').hidden=false;
+  if(oi<0){
+    $('#o-step').textContent='歡迎使用第一步・肌不可失運動科技';$('#o-q').textContent='健身的第一步，我們陪你走';
+    $('#o-dots').innerHTML='';$('#o-help').textContent='回答 5 個問題（約 1 分鐘），就會產生專屬你的 4 週新手菜單。';
+    $('#o-opts').innerHTML=[['不用懂器材','每個動作都有圖解、步驟和常見錯誤'],['不用自己排菜單','依你的目標和時間自動安排'],['不用一個人摸索','有第一次進健身房指南和 AI 教練']].map(([t,s])=>`<div class="opt"><b>${t}</b><span>${s}</span></div>`).join('');
+    $('#o-back').hidden=true;$('#o-next').textContent='開始';$('#o-next').disabled=false;return;
+  }
+  $('#o-dots').innerHTML=Q.map((_,i)=>`<i class="${i<=oi?'on':''}"></i>`).join('');
+  if(oi>=Q.length){
+    $('#o-step').textContent='最後一步';$('#o-q').textContent='確認你的答案';
+    $('#o-help').textContent='想改哪一題就按「修改」；想全部重來就按「重新填寫」。';
+    $('#o-opts').innerHTML=Q.map((q,i)=>`<div class="rev"><div><span>${q.q}</span><b>${label(q.k,ans[q.k])}</b></div><button class="ghost" data-edit="${i}">修改</button></div>`).join('');
+    $('#o-back').textContent='重新填寫';$('#o-next').textContent=retaking?'產生新的菜單':'產生我的菜單';$('#o-next').disabled=false;return;
+  }
+  const q=Q[oi];
+  $('#o-back').textContent='上一步';$('#o-back').hidden=oi===0&&retaking;
+  $('#o-step').textContent=`第 ${oi+1} / ${Q.length} 題`;$('#o-q').textContent=q.q;$('#o-help').textContent=q.h;
+  if(q.text){$('#o-opts').innerHTML=`<label for="o-note" class="small">你的問題</label><textarea id="o-note" maxlength="300" placeholder="想問什麼都可以，沒有也可以直接下一步"></textarea>`;$('#o-note').value=ans.note||'';$('#o-note').oninput=e=>{ans.note=e.target.value};$('#o-next').textContent='看看我的答案';$('#o-next').disabled=false;return}
+  $('#o-opts').innerHTML=q.o.map(([v,t,s])=>{const on=q.multi?ans.fear.includes(v):ans[q.k]===v;return`<button class="opt" data-o="${v}" aria-pressed="${on}"><b>${t}</b><span>${s}</span></button>`}).join('');
+  $('#o-next').textContent=oi===Q.length-1?'看看我的答案':'下一步';
+  $('#o-next').disabled=q.multi?false:ans[q.k]===undefined;
+}
+$('#o-opts').addEventListener('click',ev=>{
+  const e=ev.target.closest('[data-edit]');if(e){oi=+e.dataset.edit;renderOnb();return}
+  const b=ev.target.closest('[data-o]');if(!b)return;const q=Q[oi];let v=b.dataset.o;if(q.k==='days')v=+v;
+  if(q.multi){ans.fear=ans.fear.includes(v)?ans.fear.filter(x=>x!==v):[...ans.fear,v]}else ans[q.k]=v;
+  renderOnb();
+});
+$('#o-back').onclick=()=>{if(oi>=Q.length){ans={fear:[]};oi=0}else oi--;renderOnb()};
+$('#o-cancel').onclick=()=>{$('#onb').hidden=true;retaking=false};
+$('#o-next').onclick=()=>{
+  if(oi<Q.length){oi++;renderOnb();$('#onb').scrollTop=0;return}
+  const w=S.profile&&S.profile.weight||null,first=!S.profile;
+  const note=(ans.note||'').trim();S.profile={goal:ans.goal,days:ans.days,where:ans.where,fear:ans.fear,weight:w,note};S.start=today();S.done={};cur={checks:{},feel:{}};save();pendingQ=note;
+  $('#onb').hidden=true;go('today');
+  if(first||!S.toured)setTimeout(startTour,350);
+  else if(pendingQ)askPending();
+  else sheet(`<div class="done"><h2>新的菜單好了</h2><p>已依照你的新答案重新安排 4 週計畫，從第 1 週開始。</p><button class="btn" data-close style="width:100%">開始</button></div>`);
+};
+
+// guided tour
+const TOUR=[
+ ['today','#t-hero','今天要練什麼','這裡會告訴你現在是第幾週、第幾次，以及今天大約要練多久。'],
+ ['today','#t-list .name','看動作怎麼做','點動作名稱，就能看到圖解、3 個步驟、常見錯誤和比較簡單的替代動作。'],
+ ['today','#t-list .chk','做完就打勾','每做完一個動作按這個圓圈，再選「太輕／剛好／太重」，下次會提醒你調整重量。'],
+ ['today','#t-finish','完成今天的訓練','打勾後按這裡記錄。錯過一天沒關係，下次會從還沒做的那堂接著。'],
+ ['plan','#nav [data-tab=plan]','4 週計畫','看完整的 4 週課表，第 3 週起動作會升級、組數增加。'],
+ ['lib','#nav [data-tab=lib]','動作庫','30 個新手動作，可以篩選在家或健身房能做的。'],
+ ['coach','#nav [data-tab=coach]','AI 教練','器材怎麼用、練完很痠正不正常，都可以直接問。'],
+ ['me','[data-retake]','隨時可以重新填寫','目標或時間改變了，按這裡重新填問卷，就會產生新的菜單。也可以在這裡算蛋白質、看本週進度。'],
+ ['me','#tour-btn','有問題就按這裡','右上角的「?」可以隨時再看一次這個教學。開始你的第一步吧！']];
+let ti=0;
+function startTour(){ti=0;S.toured=true;save();$('#tour').hidden=false;showStep()}
+function endTour(){$('#tour').hidden=true;if(pendingQ)askPending();else go('today')}
+function place(){
+  if($('#tour').hidden)return;
+  const st=TOUR[ti];let el=null;document.querySelectorAll(st[1]).forEach(x=>{if(!el&&x.offsetParent!==null)el=x});
+  const hole=$('#tour .hole'),tip=$('#tour .tip');
+  if(!el){hole.style.cssText='left:50%;top:40%;width:0;height:0';tip.style.left='16px';tip.style.top='30%';return}
+  const r=el.getBoundingClientRect(),pad=6;
+  hole.style.left=(r.left-pad)+'px';hole.style.top=(r.top-pad)+'px';hole.style.width=(r.width+pad*2)+'px';hole.style.height=(r.height+pad*2)+'px';
+  const tw=tip.offsetWidth,th=tip.offsetHeight,vw=innerWidth,vh=innerHeight;
+  let x=Math.min(Math.max(16,r.left+r.width/2-tw/2),vw-tw-16),y=r.bottom+14;
+  if(r.left>vw*0.15&&r.width<260&&r.left+r.width+tw+24<vw&&r.height<120&&vw>=900){x=r.right+18;y=Math.max(16,Math.min(r.top,vh-th-16))}
+  else if(y+th>vh-12)y=Math.max(12,r.top-th-14);
+  tip.style.left=x+'px';tip.style.top=y+'px';
+}
+function showStep(){
+  const st=TOUR[ti];go(st[0]);
+  $('#tr-n').textContent=`使用教學 ${ti+1} / ${TOUR.length}`;$('#tr-t').textContent=st[2];$('#tr-p').textContent=ti===TOUR.length-1&&pendingQ?'右上角的「?」可以隨時再看一次這個教學。按「開始使用」後，AI 教練會先回答你在問卷留的問題。':st[3];
+  $('#tr-next').textContent=ti===TOUR.length-1?'開始使用':'下一步';
+  let el=null;document.querySelectorAll(st[1]).forEach(x=>{if(!el&&x.offsetParent!==null)el=x});
+  if(el&&!el.closest('nav')&&!el.closest('header')){const r=el.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-200)scrollTo({top:scrollY+r.top-innerHeight/3})}
+  requestAnimationFrame(()=>requestAnimationFrame(place));
+}
+$('#tr-next').onclick=()=>{if(++ti>=TOUR.length)endTour();else showStep()};
+$('#tr-skip').onclick=endTour;
+addEventListener('resize',place);addEventListener('scroll',place,{passive:true});
+$('#tour-btn').onclick=()=>{if(S.profile)startTour()};
+$('#m-tour').onclick=startTour;
+document.addEventListener('click',ev=>{if(ev.target.closest('[data-retake]')&&$('#tour').hidden)startOnb(true)});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('#tour').hidden)endTour()});
+
+if(S.profile)go(location.hash.slice(1)||'today');else startOnb();
+}
+</script>
+</body>
+</html>
